@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neural Visualizer · Ex Anima</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/graph.js" defer></script>
+  <script src="/loss.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EX ANIMA</span>
+      <span class="topbar-label">Neural Visualizer</span>
+    </div>
+  </header>
+  <main class="page-width">
+    <div class="intro">
+      <h1>모델 판단 비교</h1>
+      <p>같은 관측에서 두 모델의 판단을 비교하고, 행동 점수에 기여한 연결을 살펴봅니다.</p>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Core 모델을 불러오는 중입니다.</div>
+    <div id="dashboard" class="dashboard" hidden>
+      <form id="observation-form" class="card observation">
+        <div class="observation-heading">
+          <h2>공통 관측</h2>
+          <p id="observation-source" class="caption"></p>
+        </div>
+        <div class="form-actions">
+          <button class="secondary" type="button" id="restore">초기값 복원</button>
+          <button class="primary" type="submit" id="run">추론 실행</button>
+        </div>
+        <div class="field-header"><span>입력 특성</span><span>값</span></div>
+        <div id="observation-fields" class="fields"></div>
+      </form>
+      <section class="comparison" aria-label="모델 비교 결과">
+        <div class="comparison-heading">
+          <h2>Core 추론 결과</h2>
+          <p class="caption">점수는 Core가 출력한 로짓이며, 각 모델 안에서 행동 순위를 보여줍니다.</p>
+        </div>
+        <div id="models" class="models"></div>
+      </section>
+    </div>
+  </main>
+  <template id="model-template">
+    <article class="card model">
+      <div class="model-head">
+        <div><h3 data-name></h3><span data-directory class="mono folder"></span></div>
+        <span data-parameters class="caption parameter-count"></span>
+      </div>
+      <div class="decision">
+        <span>선택 행동</span>
+        <strong class="mono" data-decision></strong>
+      </div>
+      <section class="network" data-network aria-label="신경망 연결">
+        <label class="network-select">살펴볼 출력 <select data-output-select></select></label>
+        <div class="network-columns" aria-label="모델 구조"><span>입력층 <strong data-inputs></strong></span><span>은닉층 <strong data-hidden></strong></span><span>출력층 <strong data-outputs></strong></span></div>
+        <div class="network-stage" data-stage>
+          <canvas data-connections aria-hidden="true"></canvas>
+          <div class="network-nodes" data-nodes></div>
+        </div>
+        <div class="network-legend"><span class="positive-key">양의 가중치</span><span class="negative-key">음의 가중치</span><span>굵기 · 가중치 크기</span></div>
+        <p class="caption network-summary" data-graph-summary></p>
+        <label class="network-select network-edge-select">연결 상세 <select data-edge-select></select></label>
+        <dl class="network-details" data-graph-details aria-live="polite"></dl>
+        <p class="caption network-error" data-graph-error role="status" hidden></p>
+      </section>
+      <section class="loss" data-loss aria-label="학습 손실" hidden>
+        <h4>학습 손실</h4>
+        <p class="caption" data-loss-status></p>
+        <canvas data-loss-chart role="img" hidden></canvas>
+        <dl class="loss-values" data-loss-values hidden>
+          <div><dt>시작</dt><dd data-loss-initial></dd></div>
+          <div><dt>종료</dt><dd data-loss-final></dd></div>
+        </dl>
+        <label class="loss-control" data-loss-controls hidden>
+          <span data-loss-selected>에폭</span>
+          <input data-loss-epoch type="range" min="0" step="1" aria-label="확인할 에폭">
+        </label>
+      </section>
+      <div class="score-head"><span>행동 라벨</span><span>로짓</span></div>
+      <ol data-scores class="scores" aria-label="라벨별 출력 점수"></ol>
+      <button data-toggle class="show-all" type="button" aria-expanded="false"></button>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "source": {
+    "layout": "standard",
+    "style": "aggressive",
+    "seed": 1425713325,
+    "tick": 36
+  },
+  "features": {
+    "player_x": 0.2375,
+    "player_y": 0.5,
+    "enemy_x": 0.637725525,
+    "enemy_y": 0.4135046153846154,
+    "player_hp": 1.0,
+    "enemy_hp": 1.0,
+    "melee_cd": 0.0,
+    "ranged_cd": 0.0,
+    "parry_cd": 0.0,
+    "dodge_cd": 0.0,
+    "enemy_windup": 0.0,
+    "enemy_recovery": 0.0,
+    "projectile_ticks": 0.0,
+    "parry_ticks": 0.0,
+    "dodge_ticks": 0.0,
+    "relative_x": 0.400225525,
+    "relative_y": -0.08649538461538461,
+    "enemy_distance": 0.3388613043445531
+  }
+}
