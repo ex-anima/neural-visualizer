@@ -2,7 +2,11 @@
 
 저장된 모델 두 개에 같은 관측을 입력해 구조, 입력 특성, 선택 행동과 라벨별 점수를 비교하는 로컬 도구다. `exanima-infer`의 출력 점수를 그대로 받으며 화면에서는 소수점 네 자리까지 표시한다. 숫자 위에 마우스를 올리면 원래 값을 확인할 수 있다.
 
-## 실행
+## Windows x64 배포본 실행
+
+[v0.1.2 ZIP](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip)을 풀고 `start-visualizer.cmd`를 실행한다. Python 3.10 이상과 Microsoft Visual C++ x64 런타임이 필요하다. 브라우저에서 안정형·공격형 그래프와 동봉한 학습 손실을 볼 수 있다. [릴리스와 체크섬](https://github.com/ex-anima/docs/releases/tag/v0.1.2) · [검증 결과](https://github.com/ex-anima/docs/blob/main/DEVELOPMENT_STATUS.md#구현-및-검증)
+
+## 소스에서 실행
 
 Python 3.10 이상과 Core 추론 실행 파일이 필요하다. Ex Anima 작업공간에서 다음 명령을 사용한다.
 
@@ -23,7 +27,7 @@ python -B neural-visualizer/server.py
 
 ## 공개 릴리스의 모델 사용
 
-공개 v0.1.0 릴리스 ZIP에서 꺼낸 모델과 실행 파일을 사용하려면 경로를 지정한다. [공개 릴리스](https://github.com/ex-anima/docs/releases/tag/v0.1.0)
+릴리스 ZIP에서 꺼낸 모델과 실행 파일을 소스 실행에 연결하려면 아래처럼 압축 해제한 폴더의 경로를 지정한다.
 
 ```powershell
 python -B neural-visualizer/server.py --infer .\release\bin\exanima-infer.exe --left .\release\models\cautious --right .\release\models\aggressive
